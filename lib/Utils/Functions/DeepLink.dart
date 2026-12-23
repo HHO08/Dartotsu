@@ -116,6 +116,7 @@ class DeepLink {
 
   static Set<String> get _schemes => {
     ...appSchemes,
+    ...ExtensionManager.repoSchemes,
     for (final m in find<ExtensionManager>().managers) ...m.schemes,
     for (final s in find<MediaServiceController>().services) ...s.linkSchemes,
   };

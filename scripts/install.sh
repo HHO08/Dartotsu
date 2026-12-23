@@ -1119,7 +1119,7 @@ Icon=$ICON_FILE
 Type=Application
 Categories=AudioVideo;Player
 
-MimeType=video/mp4;video/x-matroska;video/webm;audio/mpeg;audio/flac;x-scheme-handler/dartotsu;x-scheme-handler/dar;x-scheme-handler/anymex;x-scheme-handler/sugoireads;x-scheme-handler/mangayomi;x-scheme-handler/aniyomi;x-scheme-handler/tachiyomi;x-scheme-handler/mihon;x-scheme-handler/ireader;x-scheme-handler/legado;x-scheme-handler/yuedu;
+MimeType=video/mp4;video/x-matroska;video/webm;audio/mpeg;audio/flac;x-scheme-handler/dartotsu;x-scheme-handler/dar;x-scheme-handler/anymex;x-scheme-handler/sugoireads;x-scheme-handler/aniyomi;x-scheme-handler/tachiyomi;x-scheme-handler/mihon;x-scheme-handler/ireader;x-scheme-handler/legado;x-scheme-handler/yuedu;x-scheme-handler/sora;x-scheme-handler/lnreader;x-scheme-handler/aidoku;x-scheme-handler/shosetsu;x-scheme-handler/tsundoku;x-scheme-handler/cloudstreamrepo;x-scheme-handler/stremio;x-scheme-handler/nuvio;x-scheme-handler/seanime;
 EOL
     chmod +x "$DESKTOP_FILE"
 

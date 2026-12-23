@@ -531,9 +531,9 @@ class DownloadEngine extends AppController {
       logger('Torrent files: ${info.fileStats.length}', tag: 'DOWNLOAD');
       final chosen = task.torrentFile;
       final file = chosen == null
-          ? addon.pickFile(info, episode: task.number)
+          ? addon.pickFile(info, episode: task.number, url: video.url)
           : info.fileStats.where((f) => f.id == chosen).firstOrNull ??
-                addon.pickFile(info, episode: task.number);
+                addon.pickFile(info, episode: task.number, url: video.url);
       if (file == null) throw DownloadBlocked(getString.downloadTorrentNoFile);
       task.state.value = DownloadState.downloading;
       poll = Timer.periodic(const Duration(seconds: 3), (_) async {

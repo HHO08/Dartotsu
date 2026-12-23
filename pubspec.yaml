@@ -98,7 +98,7 @@ dependencies:
   dartotsu_extension_bridge:
     #path: ../DartotsuExtensionBridge
     git:
-      url: https://github.com/aayush2622/DartotsuExtensionBridge.git
+      url: https://github.com/HHO08/DartotsuExtensionBridge.git
       ref: master
   sizer: ^3.1.3
   connectivity_plus: ^7.3.2

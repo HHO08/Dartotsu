@@ -21,24 +21,17 @@ abstract class DeepLinkHandler {
 
 class ExtensionRepoLinks extends DeepLinkHandler {
   @override
-  bool matches(Uri uri) =>
-      uri.host == 'add-repo' &&
-      find<ExtensionManager>().managers.any(
-        (m) => m.schemes.contains(uri.scheme.toLowerCase()),
-      );
+  bool matches(Uri uri) => find<ExtensionManager>().isRepoLink(uri);
 
   @override
   Future<void> handle(BuildContext context, Uri uri) async {
-    final handler = find<ExtensionManager>().managers.firstWhere(
-      (m) => m.schemes.contains(uri.scheme.toLowerCase()),
-    );
     final target = uri.queryParameters['url'] ?? uri.toString();
     final accepted = await AlertDialogBuilder(context)
         .setTitle(getString.addRepository)
         .setMessage(getString.repoLinkConfirm(target))
         .confirm(getString.addRepository, getString.cancel);
     if (!accepted) return;
-    handler.handleSchemes(uri);
+    await find<ExtensionManager>().addRepoFromLink(uri);
     snackString(getString.repoLinksAdded);
   }
 }

@@ -128,16 +128,6 @@
 
                 <data
                     android:host="add-repo"
-                    android:scheme="mangayomi" />
-            </intent-filter>
-            <intent-filter android:label="Add Repo">
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="add-repo"
                     android:scheme="aniyomi" />
             </intent-filter>
             <intent-filter android:label="Add Repo">
@@ -214,6 +204,104 @@
                 <data
                     android:host="add-repo"
                     android:scheme="yuedu" />
+            </intent-filter>
+
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="add-repo"
+                    android:scheme="sora" />
+            </intent-filter>
+
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="add-repo"
+                    android:scheme="lnreader" />
+            </intent-filter>
+
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="add-repo"
+                    android:scheme="aidoku" />
+            </intent-filter>
+
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="add-repo"
+                    android:scheme="shosetsu" />
+            </intent-filter>
+
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="add-repo"
+                    android:scheme="tsundoku" />
+            </intent-filter>
+
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="add-repo"
+                    android:scheme="cloudstreamrepo" />
+            </intent-filter>
+
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="add-repo"
+                    android:scheme="nuvio" />
+            </intent-filter>
+
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="add-repo"
+                    android:scheme="seanime" />
+            </intent-filter>
+
+            <!-- stremio://<host>/<path>/manifest.json -->
+            <intent-filter android:label="Add Repo">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="stremio" />
             </intent-filter>
 
             <intent-filter android:label="Open in Dartotsu">

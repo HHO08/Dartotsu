@@ -62,7 +62,7 @@ let
       (map (p: p.name) hm.config.home.packages)
       [ self.packages.${system}.stable.name ])
     (assertEq "home-manager registers link handlers"
-      hm.config.xdg.mimeApps.defaultApplications."x-scheme-handler/mangayomi"
+      hm.config.xdg.mimeApps.defaultApplications."x-scheme-handler/aniyomi"
       "dartotsu.desktop")
     (assertEq "overlay exposes every channel"
       (builtins.attrNames (lib.filterAttrs (n: _: lib.hasPrefix "dartotsu" n)

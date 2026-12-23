@@ -136,7 +136,7 @@ Channels: `stable`, `prerelease` (WebKitGTK 4.1 build, recommended) and `alpha`.
   programs.dartotsu = {
     enable = true;
     channel = "prerelease"; # or "stable" / "alpha"
-    # registerLinkHandlers = true; # default handler for dartotsu://, mangayomi://, ... (stable only)
+    # registerLinkHandlers = true; # default handler for dartotsu://, aniyomi://, ... (stable only)
   };
 }
 ```

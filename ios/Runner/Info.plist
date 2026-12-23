@@ -89,10 +89,74 @@
 			</dict>
 			<dict>
 				<key>CFBundleURLName</key>
-				<string>mangayomi</string>
+				<string>sora</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>mangayomi</string>
+					<string>sora</string>
+				</array>
+			</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>lnreader</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>lnreader</string>
+				</array>
+			</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>aidoku</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>aidoku</string>
+				</array>
+			</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>shosetsu</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>shosetsu</string>
+				</array>
+			</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>tsundoku</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>tsundoku</string>
+				</array>
+			</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>cloudstreamrepo</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>cloudstreamrepo</string>
+				</array>
+			</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>stremio</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>stremio</string>
+				</array>
+			</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>nuvio</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>nuvio</string>
+				</array>
+			</dict>
+			<dict>
+				<key>CFBundleURLName</key>
+				<string>seanime</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>seanime</string>
 				</array>
 			</dict>
 			<dict>
