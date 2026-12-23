@@ -22,9 +22,11 @@ class PlayerSubtitleView extends StatelessWidget {
   Widget build(BuildContext context) => Watch(() => _build(context));
 
   Widget _build(BuildContext context) {
+    // Styled subtitles draw a line in several layers, each with its own copy.
+    final seen = <String>{};
     final text = [
-      for (final line in lines)
-        if (line.trim().isNotEmpty) line.trim(),
+      for (final line in lines.expand((e) => e.split('\n')))
+        if (line.trim().isNotEmpty && seen.add(line.trim())) line.trim(),
     ].join('\n');
 
     if (text.isEmpty || !settings.showSubtitle) {
