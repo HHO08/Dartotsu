@@ -37,9 +37,9 @@ class StorageManager {
       }
 
       if (Platform.isAndroid) {
-        final hasPermission = await requestPermission();
-
-        if (!hasPermission || useSystemPath) {
+        // Only looks: this also runs at startup, for logs and caches. Saving
+        // for the user asks first, with [requestPermission].
+        if (useSystemPath || !await hasStoragePermission()) {
           final base = withAppRoot(appDir.path);
           return await ensureDir(path.join(base, subPath ?? ''));
         }
@@ -99,23 +99,23 @@ class StorageManager {
     }
   }
 
+  static bool _declined = false;
+
+  /// Asks for storage access before something is saved for the user. After a
+  /// refusal it does not ask again until the app restarts.
   static Future<bool> requestPermission() async {
     if (!Platform.isAndroid) return true;
+    if (await hasStoragePermission()) return true;
+    if (_declined) return false;
 
     DeviceInfoPlugin deviceInfo = DeviceInfoPlugin();
     final androidInfo = await deviceInfo.androidInfo;
-    if (androidInfo.version.sdkInt <= 29) {
-      final storagePermission = Permission.storage;
-      if (await storagePermission.isGranted) return true;
-      final storageStatus = await storagePermission.request();
-      return storageStatus.isGranted;
-    }
-
-    final manageStoragePermission = Permission.manageExternalStorage;
-
-    if (await manageStoragePermission.isGranted) return true;
-    final manageStorageStatus = await manageStoragePermission.request();
-    return manageStorageStatus.isGranted;
+    final permission = androidInfo.version.sdkInt <= 29
+        ? Permission.storage
+        : Permission.manageExternalStorage;
+    final status = await permission.request();
+    _declined = !status.isGranted;
+    return status.isGranted;
   }
 
   static Future<bool> hasStoragePermission() async {

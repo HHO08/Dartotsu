@@ -1,4 +1,5 @@
 import '../../Core/Preferences/StorageManager.dart';
+
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -186,6 +187,7 @@ class ShareCardState extends ScreenState {
     try {
       final bytes = await _capture();
       if (bytes == null) throw StateError('capture failed');
+      await StorageManager.requestPermission();
       final dir = await StorageManager.getDirectory(
         subPath: 'screenshots',
         useCustomPath: true,

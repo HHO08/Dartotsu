@@ -16,6 +16,7 @@ import '../../Screen/Player/Engine/TorrentStream.dart';
 import '../NotificationManager/NotificationManager.dart';
 import '../Offline/NetStatus.dart';
 import '../Preferences/PrefManager.dart';
+import '../Preferences/StorageManager.dart';
 import '../Services/Model/Media.dart';
 import '../State/State.dart';
 import '../ThemeManager/LanguageSwitcher.dart';
@@ -95,7 +96,31 @@ class DownloadEngine extends AppController {
       downloadMeteredPref.rx,
     ], _syncNetwork);
     _syncNetwork();
-    unawaited(scanner.start());
+    unawaited(_startScanner());
+  }
+
+  bool? _hadStorage;
+
+  Future<void> _startScanner() async {
+    if (Platform.isAndroid) {
+      _hadStorage = await StorageManager.hasStoragePermission();
+    }
+    await scanner.start();
+  }
+
+  /// Asks for storage access before a download starts. The folder is looked up
+  /// once, at startup, so it is looked up again when access changed since then.
+  Future<void> _openFolder() async {
+    if (!Platform.isAndroid) return;
+    try {
+      final granted = await StorageManager.requestPermission();
+      if (granted == _hadStorage) return;
+      _hadStorage = granted;
+      DownloadPaths.reset();
+      unawaited(scanner.start());
+    } catch (e, st) {
+      logError('DownloadEngine', e, st, 'asking for storage access failed');
+    }
   }
 
   String? _policyBlock() {
@@ -309,6 +334,11 @@ class DownloadEngine extends AppController {
     }
     tasks.refresh();
     _persist(now: true);
+    unawaited(_start(list));
+  }
+
+  Future<void> _start(List<DownloadTask> list) async {
+    await _openFolder();
     for (final task in list) {
       unawaited(_snapshot(task));
     }

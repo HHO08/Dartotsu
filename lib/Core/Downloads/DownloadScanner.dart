@@ -44,6 +44,8 @@ class DownloadScanner {
   DownloadScanner(this.engine);
 
   Future<void> start() async {
+    await _watch?.cancel();
+    _watch = null;
     await scan();
     if (Platform.isIOS) return;
     try {
