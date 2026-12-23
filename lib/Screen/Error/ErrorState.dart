@@ -2,12 +2,12 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
-import '../../Core/Preferences/StorageManager.dart';
 import '../../Core/State/State.dart';
 import '../../Core/ThemeManager/LanguageSwitcher.dart';
 import '../../Utils/Function.dart';
 import '../../Utils/Functions/CopyToClip.dart';
 import '../../Widgets/Components/ScreenState.dart';
+import '../../Logger.dart';
 import '../MainScreen.dart';
 
 class ErrorState extends ScreenState {
@@ -57,11 +57,10 @@ class ErrorState extends ScreenState {
   }
 
   Future<void> shareLogFile() async {
-    final dir = await StorageManager.getDirectory(
-      useSystemPath: false,
-      useCustomPath: true,
-    );
-    final logPath = '${dir?.path ?? ''}/appLogs.txt'.fixSeparator;
+    // The file in use: a folder looked up now can be another one, when storage
+    // access was granted after the start.
+    final logPath = Logger.filePath;
+    if (logPath.isEmpty) return;
     if (Platform.isLinux) {
       copyToClipboard(logPath, message: getString.logPathCopied);
     } else {
