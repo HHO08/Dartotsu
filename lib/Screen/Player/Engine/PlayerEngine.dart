@@ -747,13 +747,10 @@ class PlayerEngine {
     }
     source = url;
     subtitleDelay.value = 0;
-    audioDelay.value = 0;
-    for (final key in const ['sub-delay', 'audio-delay']) {
-      try {
-        await native?.setProperty(key, '0');
-      } catch (e, st) {
-        logError('PlayerEngine', e, st, 'mpv $key reset failed');
-      }
+    try {
+      await native?.setProperty('sub-delay', '0');
+    } catch (e, st) {
+      logError('PlayerEngine', e, st, 'mpv sub-delay reset failed');
     }
     final sent = {...?headers};
     String? agent;
