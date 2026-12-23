@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 
 import '../../Api/Discord/DiscordPresence.dart';
 import '../../Api/Discord/PresenceScope.dart';
+import 'Engine/TorrentStream.dart';
 import 'Engine/ColorPresets.dart';
 import 'Engine/PlayRequest.dart';
 import 'Engine/Pip.dart';
@@ -811,6 +812,9 @@ class _PlayerPageState extends State<PlayerPage>
                         settings: addonSettings,
                       ),
                     );
+                    if (mounted && torrentReady) {
+                      await state.selectStream(state.videoIndex.value);
+                    }
                   } else if (several) {
                     final next =
                         (state.videoIndex.value + 1) % state.videos.length;
