@@ -64,14 +64,18 @@ class AnilistClient {
     }
   }
 
+  static int get _nowSec => DateTime.now().millisecondsSinceEpoch ~/ 1000;
+
   Future<void> _waitForWindow() async {
-    final left =
-        _rateLimitResetEpoch - DateTime.now().millisecondsSinceEpoch ~/ 1000;
-    if (left <= 0) return;
-    if (left > _maxWait) {
-      throw AnilistException('Rate limited, wait ${left}s');
+    // Another request can move the reset further while this one waits.
+    while (true) {
+      final left = _rateLimitResetEpoch - _nowSec;
+      if (left <= 0) return;
+      if (left > _maxWait) {
+        throw AnilistException('Rate limited, wait ${left}s');
+      }
+      await Future<void>.delayed(Duration(seconds: left));
     }
-    await Future<void>.delayed(Duration(seconds: left));
   }
 
   Map<String, String> _headers(bool useToken) {
@@ -83,11 +87,12 @@ class AnilistClient {
     };
   }
 
-  bool _handle429(NetworkResponse res, int nowSec) {
+  bool _handle429(NetworkResponse res) {
     if (res.statusCode != 429) return false;
     final retryAfter =
         int.tryParse(res.headers['retry-after']?.first ?? '') ?? 60;
-    final reset = nowSec + retryAfter;
+    // `retry-after` counts from the response, not from when the request began.
+    final reset = _nowSec + retryAfter;
     if (reset > _rateLimitResetEpoch) _rateLimitResetEpoch = reset;
     return true;
   }
@@ -104,14 +109,13 @@ class AnilistClient {
     try {
       for (var attempt = 0; ; attempt++) {
         await _waitForWindow();
-        final nowSec = DateTime.now().millisecondsSinceEpoch ~/ 1000;
         final res = await _network.post(
           _endpoint,
           headers: _headers(useToken),
           data: {'query': gql.trim(), 'variables': variables},
           decodeJson: false,
         );
-        if (!_handle429(res, nowSec)) return res.data as String;
+        if (!_handle429(res)) return res.data as String;
         if (attempt >= 2) {
           throw AnilistException('Rate limited, try again shortly');
         }

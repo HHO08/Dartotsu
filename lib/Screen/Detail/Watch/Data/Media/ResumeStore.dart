@@ -176,7 +176,18 @@ class ResumeStore {
   static const _verifyEvery = Duration(minutes: 15);
 
   static final entries = <ResumeEntry>[].liveList;
-  static final _verified = <String, DateTime>{};
+  static const _verifiedKey = 'resumeVerified';
+
+  /// When each entry was last checked, in milliseconds. Kept across restarts,
+  /// so opening the app again does not repeat up to eight requests.
+  static Map<String, int>? _stamps;
+
+  static Map<String, int> get _verified => _stamps ??= {
+    for (final e
+        in (PrefManager.getCustomVal<Map>(_verifiedKey) ?? const {}).entries)
+      if (e.value case final int at) '${e.key}': at,
+  };
+
   static bool _loaded = false;
   static final sessionTick = 0.live;
   static String? sessionKey;
@@ -188,6 +199,7 @@ class ResumeStore {
 
   static void reload() {
     _loaded = false;
+    _stamps = null;
     entries.value = [];
     _load();
   }
@@ -406,12 +418,15 @@ class ResumeStore {
     _load();
     final queries = service.getQueries;
     if (queries == null || !service.isLoggedIn) return;
-    final now = DateTime.now();
+    final now = DateTime.now().millisecondsSinceEpoch;
+    bool stale(int? at) =>
+        at == null || (now - at).abs() > _verifyEvery.inMilliseconds;
     final due = [
       for (final e in visible(service).take(8))
-        if (now.difference(_verified[e.slot] ?? DateTime(2000)) > _verifyEvery)
-          e,
+        if (stale(_verified[e.slot])) e,
     ];
+    if (due.isEmpty) return;
+    _verified.removeWhere((_, at) => stale(at));
     for (final entry in due) {
       _verified[entry.slot] = now;
       try {
@@ -422,5 +437,6 @@ class ResumeStore {
         logger('Resume check failed: $e', tag: 'RESUME');
       }
     }
+    PrefManager.setCustomVal<Map>(_verifiedKey, Map.of(_verified));
   }
 }
