@@ -46,7 +46,9 @@ class UpdateInfo {
 }
 
 class AppUpdater extends AppController {
-  static const _mainRepo = 'aayush2622/Dartotsu';
+  // Where this build is published: Android only installs an update signed with
+  // the same key.
+  static const _mainRepo = 'HHO08/Dartotsu';
   static const _alphaRepo = 'grayankit/Dartotsu-Downloader';
 
   NetworkManager get _network => find();
