@@ -55,7 +55,11 @@ class StorageManager {
           final dir = await ensureDir(target);
           final probe = File(path.join(dir.path, '.dartotsu_probe'));
           await probe.writeAsString('');
-          await probe.delete();
+          try {
+            await probe.delete();
+          } on PathNotFoundException {
+            // Another lookup of this folder deleted it first.
+          }
           return dir;
         } catch (e) {
           logger(

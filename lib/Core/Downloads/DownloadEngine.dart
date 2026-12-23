@@ -117,6 +117,7 @@ class DownloadEngine extends AppController {
       if (granted == _hadStorage) return;
       _hadStorage = granted;
       DownloadPaths.reset();
+      await DownloadPaths.root();
       unawaited(scanner.start());
     } catch (e, st) {
       logError('DownloadEngine', e, st, 'asking for storage access failed');
